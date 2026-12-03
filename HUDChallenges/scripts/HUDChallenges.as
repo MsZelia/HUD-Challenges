@@ -23,7 +23,7 @@ package
       
       public static const MOD_NAME:String = "HUDChallenges";
       
-      public static const MOD_VERSION:String = "1.7.1";
+      public static const MOD_VERSION:String = "1.7.2";
       
       public static const FULL_MOD_NAME:String = MOD_NAME + " " + MOD_VERSION;
       
@@ -2170,6 +2170,10 @@ package
                   else if(activity.type == ACTIVITY_TYPE_WORLD_EVENT)
                   {
                      events[eventIndex].participants = "?";
+                  }
+                  else if(activity.type == ACTIVITY_TYPE_INFESTATION && events[eventIndex].name == "")
+                  {
+                     events[eventIndex].name = GlobalFunc.LocalizeFormattedString("$Infestation");
                   }
                   if(events[eventIndex].participants == "?" || events[eventIndex].participants == 0)
                   {
