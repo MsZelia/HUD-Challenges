@@ -24,7 +24,7 @@ package
       
       public static const DEFAULT_XP_FORMAT:String = "$$XP [{currentLevel}] {currentValue}/{thresholdValue} ({lastChangeValue})";
       
-      public static const DEFAULT_PET_XP_FORMAT:String = "$$PETXP [{currentLevel}] {currentValue}/{thresholdValue} ({lastChangeValue})";
+      public static const DEFAULT_PET_XP_FORMAT:String = "$$PETXP [{currentLevel}] {currentValue}/{thresholdValue} ({lastChangeValue}) [bank:{xpBank}]";
       
       public static const DEFAULT_RAID_XP_FORMAT:String = "Raid XP: {xp}";
       

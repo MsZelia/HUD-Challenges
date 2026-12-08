@@ -119,6 +119,8 @@ package
       
       private static const STRING_XP:String = "{xp}";
       
+      private static const STRING_XP_BANK:String = "{xpBank}";
+      
       private static const STRING_DAYS:String = "{d}";
       
       private static const STRING_HOURS:String = "{h}";
@@ -685,6 +687,8 @@ package
       private var _lastConfigUpdateTime:Number = 0;
       
       private var _lastRenderTime:Number = 0;
+      
+      private var _lastXPChange:Number = 0;
       
       private var topLevel:* = null;
       
@@ -2951,7 +2955,12 @@ package
                         }
                         petData.progress = this.XPMeter.PetLevelUPBar.Percent == 1 ? 0 : this.XPMeter.PetLevelUPBar.Percent;
                         petData.nextLevelXP = this.requiredLevelUpPetXP;
+                        petData.previousXP = petData.currentXP;
                         petData.currentXP = int(petData.progress * petData.nextLevelXP);
+                        if(petData.previousXP != petData.currentXP)
+                        {
+                           this._lastXPChange = getTimer();
+                        }
                         displayMessage(formatPetXPBarText());
                         applyColor(dataField);
                         if(config.petXpBar.enabled)
@@ -3324,7 +3333,7 @@ package
       
       public function formatPetXPBarText() : String
       {
-         return config.petXpBar.text.replace(STRING_CURRENT_LEVEL,this.petData.level).replace(STRING_CURRENT_VALUE,this.petData.currentXP).replace(STRING_THRESHOLD_VALUE,this.petData.nextLevelXP).replace(STRING_PROGRESS,(100 * this.petData.progress).toFixed(1)).replace(STRING_LAST_CHANGE_VALUE,this.XPMeter.PlusSign_pet.text + this.XPMeter.NumberText_pet.text);
+         return config.petXpBar.text.replace(STRING_CURRENT_LEVEL,this.petData.level).replace(STRING_CURRENT_VALUE,this.petData.currentXP).replace(STRING_THRESHOLD_VALUE,this.petData.nextLevelXP).replace(STRING_PROGRESS,(100 * this.petData.progress).toFixed(1)).replace(STRING_LAST_CHANGE_VALUE,this.XPMeter.PlusSign_pet.text + this.XPMeter.NumberText_pet.text).replace(STRING_XP_BANK,int(Math.min((getTimer() - this._lastXPChange) / 1000,60)));
       }
       
       public function formatChallenge(groupName:String, challenge:Object) : String
