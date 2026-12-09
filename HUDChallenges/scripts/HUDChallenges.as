@@ -2951,24 +2951,24 @@ package
                      {
                         if(this.PetMarkers.data && this.PetMarkers.data.Markers && this.PetMarkers.data.Markers.length)
                         {
-                           this.petData.level = this.PetMarkers.data.Markers[0].level;
-                        }
-                        petData.progress = this.XPMeter.PetLevelUPBar.Percent == 1 ? 0 : this.XPMeter.PetLevelUPBar.Percent;
-                        petData.nextLevelXP = this.requiredLevelUpPetXP;
-                        petData.previousXP = petData.currentXP;
-                        petData.currentXP = int(petData.progress * petData.nextLevelXP);
-                        if(petData.previousXP != petData.currentXP)
-                        {
-                           this._lastXPChange = getTimer();
-                        }
-                        displayMessage(formatPetXPBarText());
-                        applyColor(dataField);
-                        if(config.petXpBar.enabled)
-                        {
-                           this.petXpBar = {
-                              "id":challenges_index - 1,
-                              "progress":petData.progress
-                           };
+                           petData.level = this.PetMarkers.data.Markers[0].level;
+                           petData.progress = this.XPMeter.PetLevelUPBar.Percent == 1 ? 0 : this.XPMeter.PetLevelUPBar.Percent;
+                           petData.nextLevelXP = this.requiredLevelUpPetXP;
+                           petData.previousXP = petData.currentXP;
+                           petData.currentXP = int(petData.progress * petData.nextLevelXP);
+                           if(petData.previousXP != petData.currentXP)
+                           {
+                              this._lastXPChange = getTimer();
+                           }
+                           displayMessage(formatPetXPBarText());
+                           applyColor(dataField);
+                           if(config.petXpBar.enabled)
+                           {
+                              this.petXpBar = {
+                                 "id":challenges_index - 1,
+                                 "progress":petData.progress
+                              };
+                           }
                         }
                      }
                      break;
