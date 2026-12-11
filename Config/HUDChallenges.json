@@ -133,7 +133,7 @@
 	
 	"petXpBar": {
 		"enabled": true,
-		//{text}, {currentLevel} {progress}, {lastChangeValue}, {currentValue}, {thresholdValue}
+		//{text}, {currentLevel} {progress}, {lastChangeValue}, {currentValue}, {thresholdValue}, {xpBank}
 		"text": "{text} [{currentLevel}] {currentValue}/{thresholdValue} ({lastChangeValue})",
 		"alignVertical": "center", // top, center, bottom
 		"alignHorizontal": "right", // left, center, right
@@ -303,11 +303,16 @@
 		"enabled": false,
 		"defaultSound": "BabylonUIEndGameOverseerRankGained",
 		"events": {
-			"Bounty Hunting: Head Hunt": "DLC04GauntletRaidersChantDeath",
+			"nukeEvent": "QSTLC101Scream01",
+			"seasonalEvent": "UIGamePipboyPipFallWin",
+			"mutatedEvent": "UIGamePipboyPipFallWin",
+			"Event: Primal Cuts": "UIGamePipboyPipFallWin",
+			
+			"Skyline Valley: Head Hunt": "DLC04GauntletRaidersChantDeath",
+			"Burning Springs: Head Hunt": "DLC04GauntletRaidersChantDeath",
+			
 			"Event: Encryptid": "NPCRobotAssaultronSheepsquatchVoxBaaEyebot",
 			"Event: Eviction Notice": "QSTLC101Scream01",
-			"Event: Sinkhole Solutions": true,
-			"Event: Gearin' Up": true
 		}
 	},
 	
